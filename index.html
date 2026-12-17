@@ -312,6 +312,121 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  if (navToggle && mainNav) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  const packSelect = document.getElementById('packSelect');
+  const boatLength = document.getElementById('boatLength');
+  const lengthDisplay = document.getElementById('lengthDisplay');
+  const conditionSelect = document.getElementById('conditionSelect');
+  const offSeasonPromo = document.getElementById('offSeasonPromo');
+  const estimateOutput = document.getElementById('estimateOutput');
+  const estimateDetail = document.getElementById('estimateDetail');
+  const hiddenEstimation = document.getElementById('hiddenEstimation');
+
+  const packLabels = {
+    nettoyage: 'Pack nettoyage',
+    brillance: 'Pack brillance',
+    ceramique: 'Pack correction / protection céramique',
+    devis: 'Options sur devis'
+  };
+
+  const conditionLabels = {
+    '1': 'État standard',
+    '1.15': 'Oxydation légère (+15 %)',
+    '1.3': 'Forte oxydation (+30 %)'
+  };
+
+  function updateEstimate() {
+    if (!packSelect || !boatLength || !conditionSelect || !estimateOutput || !estimateDetail) return;
+
+    const lengthVal = parseFloat(boatLength.value) || 8;
+    if (lengthDisplay) {
+      lengthDisplay.textContent = String(lengthVal).replace('.0', '');
+    }
+
+    const selectedOption = packSelect.options[packSelect.selectedIndex];
+    const rate = parseFloat(selectedOption ? selectedOption.getAttribute('data-rate') : '0') || 0;
+    const multiplier = parseFloat(conditionSelect.value) || 1;
+    const hasPromo = Boolean(offSeasonPromo && offSeasonPromo.checked);
+    const packKey = packSelect.value;
+
+    const packLabel = packLabels[packKey] || 'Prestation';
+    const condLabel = conditionLabels[conditionSelect.value] || 'État standard';
+
+    let summaryText = '';
+    let detailText = `${packLabel} • ${lengthVal} m • ${condLabel}`;
+    if (hasPromo) {
+      detailText += ' • Remise -20 %';
+    }
+
+    if (packKey === 'devis' || rate <= 0) {
+      summaryText = 'Sur devis';
+    } else {
+      let total = lengthVal * rate * multiplier;
+      if (hasPromo) {
+        total = total * 0.8;
+      }
+      const rounded = Math.round(total);
+      summaryText = `${rounded.toLocaleString('fr-FR')} €`;
+    }
+
+    estimateOutput.textContent = summaryText;
+    estimateDetail.textContent = detailText;
+    if (hiddenEstimation) {
+      hiddenEstimation.value = `${summaryText} (${detailText})`;
+    }
+  }
+
+  document.querySelectorAll('[data-select-pack]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pack = btn.getAttribute('data-select-pack');
+      if (packSelect && pack) {
+        packSelect.value = pack;
+        updateEstimate();
+      }
+    });
+  });
+
+  [packSelect, boatLength, conditionSelect, offSeasonPromo].forEach((el) => {
+    if (el) {
+      el.addEventListener('input', updateEstimate);
+      el.addEventListener('change', updateEstimate);
+    }
+  });
+
+  const form = document.getElementById('estimatorForm');
+  const formStatus = document.getElementById('formStatus');
+  if (form) {
+    form.addEventListener('submit', () => {
+      updateEstimate();
+      if (formStatus) {
+        formStatus.textContent = 'Envoi de votre demande en cours...';
+      }
+    });
+  }
+
+  updateEstimate();
+});
+</script>
 </body>
 </html>
