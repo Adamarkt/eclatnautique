@@ -154,7 +154,10 @@
         </div>
 
         <div class="calc-layout">
-          <form class="calc-form" id="estimatorForm" name="devis-estimation" method="POST" data-netlify="true">
+          <form class="calc-form" id="estimatorForm" name="devis-estimation" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="144c78f0-ad21-42c7-9217-29cc2970f793" />
+            <input type="hidden" name="subject" value="Nouvelle demande d'estimation — Éclat Nautique" />
+            <input type="hidden" name="from_name" value="Éclat Nautique" />
             <input type="hidden" name="form-name" value="devis-estimation" />
             <input type="hidden" name="estimation_calculee" id="hiddenEstimation" value="" />
 
