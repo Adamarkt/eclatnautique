@@ -74,12 +74,13 @@ img {
 }
 
 .brand__logo {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--yellow-accent);
-  background: var(--blue-primary);
+  height: 52px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
 }
 
 .brand__text {
@@ -223,14 +224,16 @@ img {
 }
 
 .hero__medallion {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--yellow-accent);
-  box-shadow: var(--shadow);
+  width: auto;
+  max-width: 340px;
+  max-height: 150px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
   margin-bottom: 1rem;
-  background: var(--blue-primary);
+  background: transparent;
 }
 
 .hero__pill {
