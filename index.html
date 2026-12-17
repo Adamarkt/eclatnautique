@@ -90,7 +90,7 @@
               <img src="assets/pack-nettoyage.jpg" alt="Pack nettoyage bateau" onerror="this.parentElement.classList.add('is-empty')" />
             </div>
             <div class="pack-card__body">
-              <h3>Pack nettoyage</h3>
+              <h3>Pack 1 — Nettoyage</h3>
               <p class="pack-card__price">à partir de <strong>20 €</strong> / mètre</p>
               <p class="pack-card__desc">
                 Nettoyage complet intérieur et extérieur, remise au propre du pont, de la coque et des surfaces exposées.
@@ -101,13 +101,13 @@
 
           <article class="pack-card">
             <div class="pack-card__media">
-              <img src="assets/pack-brillance.jpg" alt="Pack brillance bateau" onerror="this.parentElement.classList.add('is-empty')" />
+              <img src="assets/pack-brillance.jpg" alt="Pack brillance / correction 1 passage" onerror="this.parentElement.classList.add('is-empty')" />
             </div>
             <div class="pack-card__body">
-              <h3>Pack brillance</h3>
+              <h3>Pack 2 — Brillance (correction 1 passage)</h3>
               <p class="pack-card__price">à partir de <strong>40 €</strong> / mètre</p>
               <p class="pack-card__desc">
-                Nettoyage approfondi, polissage et lustrage professionnel pour raviver la profondeur et l'éclat des surfaces.
+                Correction 1 passage réservée au gelcoat entretenu ou à oxydation moyenne. Protection en option : Wax (+10 € / m) ou Céramique (+20 € ou +30 € / m selon produit/durée).
               </p>
               <a href="#calculateur" data-select-pack="brillance" class="btn btn--blue btn--block">Simuler ce pack</a>
             </div>
@@ -115,13 +115,13 @@
 
           <article class="pack-card">
             <div class="pack-card__media">
-              <img src="assets/pack-ceramique.jpg" alt="Pack correction et protection céramique" onerror="this.parentElement.classList.add('is-empty')" />
+              <img src="assets/pack-ceramique.jpg" alt="Pack correction 2 passages" onerror="this.parentElement.classList.add('is-empty')" />
             </div>
             <div class="pack-card__body">
-              <h3>Pack correction / protection</h3>
+              <h3>Pack 3 — Correction (2 passages)</h3>
               <p class="pack-card__price">à partir de <strong>80 €</strong> / mètre</p>
               <p class="pack-card__desc">
-                Correction ciblée des défauts sur gelcoat et application d'une protection céramique durable contre les agressions marines.
+                Correction 2 passages : processus de polissage complet avec finition miroir. Protection en option (très recommandée) : Wax (+10 € / m) ou Céramique (+20 € ou +30 € / m).
               </p>
               <a href="#calculateur" data-select-pack="ceramique" class="btn btn--blue btn--block">Simuler ce pack</a>
             </div>
@@ -129,15 +129,15 @@
 
           <article class="pack-card">
             <div class="pack-card__media">
-              <img src="assets/options.jpg" alt="Options sur devis" onerror="this.parentElement.classList.add('is-empty')" />
+              <img src="assets/options.jpg" alt="Options et prestations à la carte" onerror="this.parentElement.classList.add('is-empty')" />
             </div>
             <div class="pack-card__body">
-              <h3>Options sur devis</h3>
-              <p class="pack-card__price"><strong>Sur devis</strong></p>
+              <h3>Options &amp; prestations dédiées</h3>
+              <p class="pack-card__price"><strong>Dès 100 € / Sur devis</strong></p>
               <p class="pack-card__desc">
-                Entretien annuel ou ponctuel, traitement ciblé des matériaux spécifiques, teck, sellerie ou demandes particulières.
+                Capot moteur (100 € hors-bord 0–100 cv, 150 € dès 100–300 cv), bain de soleil, chromes, cabine, rangements, taud, imperméabilisation ou évacuation déchets.
               </p>
-              <a href="#calculateur" data-select-pack="devis" class="btn btn--blue btn--block">Demander un devis</a>
+              <a href="#calculateur" data-select-pack="devis" class="btn btn--blue btn--block">Configurer mes options</a>
             </div>
           </article>
         </div>
@@ -162,13 +162,14 @@
             <input type="hidden" name="estimation_calculee" id="hiddenEstimation" value="" />
 
             <div class="form-group">
-              <label for="packSelect">Type de prestation</label>
+              <label for="packSelect">Type de prestation / Pack</label>
               <select id="packSelect" name="prestation">
-                <option value="nettoyage" data-rate="20">Pack nettoyage (base 20 € / mètre)</option>
-                <option value="brillance" data-rate="40">Pack brillance (base 40 € / mètre)</option>
-                <option value="ceramique" data-rate="80">Pack correction / protection céramique (base 80 € / mètre)</option>
-                <option value="devis" data-rate="0">Options sur devis / Projet personnalisé</option>
+                <option value="nettoyage" data-rate="20">Pack 1 — Nettoyage (base 20 € / mètre)</option>
+                <option value="brillance" data-rate="40">Pack 2 — Brillance / Correction 1 passage (base 40 € / mètre)</option>
+                <option value="ceramique" data-rate="80">Pack 3 — Correction 2 passages / Finition miroir (base 80 € / mètre)</option>
+                <option value="devis" data-rate="0">Options seules / Projet personnalisé (sur devis)</option>
               </select>
+              <small class="form-help" id="packConstraintNote" style="display:block;margin-top:6px;color:#475569;font-size:0.85rem;"></small>
             </div>
 
             <div class="form-group">
@@ -188,10 +189,63 @@
             <div class="form-group">
               <label for="conditionSelect">État général du bateau</label>
               <select id="conditionSelect" name="etat_bateau">
-                <option value="1" selected>Bon état / Entretien régulier (+0 %)</option>
-                <option value="1.15">Oxydation légère ou salissure marquée (+15 %)</option>
-                <option value="1.3">Forte oxydation / Gelcoat terne à rattraper (+30 %)</option>
+                <option value="1" data-cond-key="entretenu" selected>Bon état / Gelcoat entretenu (+0 %)</option>
+                <option value="1.15" data-cond-key="oxydation_moyenne">Oxydation moyenne ou salissure marquée (+15 %)</option>
+                <option value="1.3" data-cond-key="forte_oxydation">Forte oxydation / Gelcoat très terne (+30 %)</option>
               </select>
+            </div>
+
+            <div class="form-group">
+              <label for="protectionSelect">Protection en option (Wax ou Céramique)</label>
+              <select id="protectionSelect" name="protection_option">
+                <option value="none" data-rate="0" selected>Aucune protection supplémentaire</option>
+                <option value="wax" data-rate="10">Wax (+10 € / mètre)</option>
+                <option value="ceramique_20" data-rate="20">Protection céramique — formule 20 € / mètre</option>
+                <option value="ceramique_30" data-rate="30">Protection céramique longue durée — formule 30 € / mètre</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="engineHoodSelect">Capot moteur (hors-bord)</label>
+              <select id="engineHoodSelect" name="capot_moteur">
+                <option value="none" data-price="0" selected>Pas de capot moteur ajouté</option>
+                <option value="0_100cv" data-price="100">Moteur hors-bord de 0 CV à 100 CV (+100 €)</option>
+                <option value="100_300cv" data-price="150">Moteur hors-bord de 100 CV à 300 CV (+150 €)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <span style="display:block;font-weight:600;margin-bottom:8px;">Prestations &amp; options spécifiques</span>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;">
+                <label class="checkbox-row">
+                  <input type="checkbox" name="options_prestations[]" value="Nettoyage bain de soleil" data-option-label="Nettoyage bain de soleil" />
+                  <span>Nettoyage bain de soleil</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="options_prestations[]" value="Nettoyage des chromes" data-option-label="Nettoyage des chromes" />
+                  <span>Nettoyage des chromes</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="options_prestations[]" value="Nettoyage cabine" data-option-label="Nettoyage cabine" />
+                  <span>Nettoyage cabine</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="options_prestations[]" value="Nettoyage compartiments rangement" data-option-label="Nettoyage compartiments rangement" />
+                  <span>Nettoyage compartiments rangement</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="options_prestations[]" value="Nettoyage taud" data-option-label="Nettoyage taud" />
+                  <span>Nettoyage taud</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="options_prestations[]" value="Imperméabilisation éléments" data-option-label="Imperméabilisation éléments" />
+                  <span>Imperméabilisation éléments</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="options_prestations[]" value="Évacuation des déchets" data-option-label="Évacuation des déchets" />
+                  <span>Évacuation des déchets</span>
+                </label>
+              </div>
             </div>
 
             <div class="form-group">
@@ -273,10 +327,10 @@
             Nos formules s'adaptent aux particuliers comme aux professionnels, avec un suivi ponctuel ou annuel et la possibilité d'un accompagnement régulier. Chaque bateau est traité avec rigueur et attention portée aux moindres détails, sans compromis.
           </p>
           <ul class="check-list">
-            <li>Nettoyage complet intérieur / extérieur</li>
-            <li>Polissage &amp; lustrage professionnel</li>
-            <li>Correction de défauts sur gelcoat</li>
-            <li>Protection céramique longue durée &amp; entretien régulier</li>
+            <li>Pack 1 Nettoyage &amp; Pack 2 Correction 1 passage (gelcoat entretenu / oxydation moyenne)</li>
+            <li>Pack 3 Correction 2 passages (finition miroir) &amp; protections Wax / Céramique en option</li>
+            <li>Capot moteur hors-bord (0–100 CV : 100 € / 100–300 CV : 150 €) &amp; évacuation des déchets</li>
+            <li>Prestations dédiées : bain de soleil, chromes, cabine, compartiments rangement, taud, imperméabilisation</li>
           </ul>
         </div>
       </div>
@@ -297,8 +351,8 @@
           <a href="mailto:eclatnautique@gmail.com" class="btn btn--outline-white">eclatnautique@gmail.com</a>
           <div class="socials" aria-label="Réseaux sociaux">
             <a href="https://www.instagram.com/eclat_nautique/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="#contact" aria-label="Facebook">Facebook</a>
-            <a href="#contact" aria-label="TikTok">TikTok</a>
+            <a href="https://www.facebook.com/p/%C3%89clat-Nautique-13-61582515686084/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+            <a href="https://www.tiktok.com/@eclatnautique" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
           </div>
         </div>
       </div>
@@ -335,65 +389,143 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const packSelect = document.getElementById('packSelect');
+  const packConstraintNote = document.getElementById('packConstraintNote');
   const boatLength = document.getElementById('boatLength');
   const lengthDisplay = document.getElementById('lengthDisplay');
   const conditionSelect = document.getElementById('conditionSelect');
+  const protectionSelect = document.getElementById('protectionSelect');
+  const engineHoodSelect = document.getElementById('engineHoodSelect');
+  const optionCheckboxes = Array.from(document.querySelectorAll('input[name="options_prestations[]"]'));
   const offSeasonPromo = document.getElementById('offSeasonPromo');
   const estimateOutput = document.getElementById('estimateOutput');
   const estimateDetail = document.getElementById('estimateDetail');
   const hiddenEstimation = document.getElementById('hiddenEstimation');
 
   const packLabels = {
-    nettoyage: 'Pack nettoyage',
-    brillance: 'Pack brillance',
-    ceramique: 'Pack correction / protection céramique',
-    devis: 'Options sur devis'
+    nettoyage: 'Pack 1 — Nettoyage',
+    brillance: 'Pack 2 — Brillance (correction 1 passage)',
+    ceramique: 'Pack 3 — Correction 2 passages (finition miroir)',
+    devis: 'Options / Projet personnalisé'
   };
 
   const conditionLabels = {
-    '1': 'État standard',
-    '1.15': 'Oxydation légère (+15 %)',
+    '1': 'Gelcoat entretenu (+0 %)',
+    '1.15': 'Oxydation moyenne (+15 %)',
     '1.3': 'Forte oxydation (+30 %)'
   };
 
+  const protectionLabels = {
+    none: '',
+    wax: 'Wax (+10 €/m)',
+    ceramique_20: 'Céramique 20 €/m',
+    ceramique_30: 'Céramique 30 €/m'
+  };
+
+  const hoodLabels = {
+    none: '',
+    '0_100cv': 'Capot moteur 0–100 CV (+100 €)',
+    '100_300cv': 'Capot moteur 100–300 CV (+150 €)'
+  };
+
+  function enforcePackConditions() {
+    if (!packSelect || !conditionSelect) return;
+    const packKey = packSelect.value;
+    const forteOxOpt = Array.from(conditionSelect.options).find((o) => o.value === '1.3');
+
+    if (packKey === 'brillance') {
+      if (forteOxOpt) forteOxOpt.disabled = true;
+      if (conditionSelect.value === '1.3') {
+        conditionSelect.value = '1.15';
+      }
+      if (packConstraintNote) {
+        packConstraintNote.textContent = 'Pack 2 uniquement sur gelcoat entretenu ou oxydation moyenne. Protection en option.';
+      }
+    } else if (packKey === 'ceramique') {
+      if (forteOxOpt) forteOxOpt.disabled = false;
+      if (packConstraintNote) {
+        packConstraintNote.textContent = 'Pack 3 : polissage complet 2 passages, finition miroir. Protection en option (très recommandée).';
+      }
+    } else if (packKey === 'nettoyage') {
+      if (forteOxOpt) forteOxOpt.disabled = false;
+      if (packConstraintNote) {
+        packConstraintNote.textContent = 'Pack 1 : nettoyage complet intérieur et extérieur.';
+      }
+    } else {
+      if (forteOxOpt) forteOxOpt.disabled = false;
+      if (packConstraintNote) {
+        packConstraintNote.textContent = 'Sélectionnez vos options (capot moteur, bain de soleil, chromes, cabine, rangements, taud, imperméabilisation, évacuation déchets).';
+      }
+    }
+  }
+
   function updateEstimate() {
     if (!packSelect || !boatLength || !conditionSelect || !estimateOutput || !estimateDetail) return;
+    enforcePackConditions();
 
     const lengthVal = parseFloat(boatLength.value) || 8;
     if (lengthDisplay) {
       lengthDisplay.textContent = String(lengthVal).replace('.0', '');
     }
 
-    const selectedOption = packSelect.options[packSelect.selectedIndex];
-    const rate = parseFloat(selectedOption ? selectedOption.getAttribute('data-rate') : '0') || 0;
+    const selectedPackOpt = packSelect.options[packSelect.selectedIndex];
+    const packRate = parseFloat(selectedPackOpt ? selectedPackOpt.getAttribute('data-rate') : '0') || 0;
     const multiplier = parseFloat(conditionSelect.value) || 1;
     const hasPromo = Boolean(offSeasonPromo && offSeasonPromo.checked);
     const packKey = packSelect.value;
 
+    const protOpt = protectionSelect ? protectionSelect.options[protectionSelect.selectedIndex] : null;
+    const protRate = parseFloat(protOpt ? protOpt.getAttribute('data-rate') : '0') || 0;
+    const protKey = protectionSelect ? protectionSelect.value : 'none';
+
+    const hoodOpt = engineHoodSelect ? engineHoodSelect.options[engineHoodSelect.selectedIndex] : null;
+    const hoodPrice = parseFloat(hoodOpt ? hoodOpt.getAttribute('data-price') : '0') || 0;
+    const hoodKey = engineHoodSelect ? engineHoodSelect.value : 'none';
+
+    const checkedOptions = optionCheckboxes
+      .filter((cb) => cb.checked)
+      .map((cb) => cb.getAttribute('data-option-label') || cb.value);
+
     const packLabel = packLabels[packKey] || 'Prestation';
     const condLabel = conditionLabels[conditionSelect.value] || 'État standard';
 
-    let summaryText = '';
-    let detailText = `${packLabel} • ${lengthVal} m • ${condLabel}`;
+    const detailParts = [`${packLabel}`, `${lengthVal} m`, condLabel];
+    if (protKey !== 'none' && protectionLabels[protKey]) {
+      detailParts.push(protectionLabels[protKey]);
+    }
+    if (hoodKey !== 'none' && hoodLabels[hoodKey]) {
+      detailParts.push(hoodLabels[hoodKey]);
+    }
+    if (checkedOptions.length > 0) {
+      detailParts.push(`Options: ${checkedOptions.join(', ')}`);
+    }
     if (hasPromo) {
-      detailText += ' • Remise -20 %';
+      detailParts.push('Remise -20 %');
     }
 
-    if (packKey === 'devis' || rate <= 0) {
+    const detailText = detailParts.join(' • ');
+
+    let summaryText = '';
+    const hasCustomOptionsOnly = checkedOptions.length > 0 && packKey === 'devis' && hoodPrice === 0;
+
+    if (hasCustomOptionsOnly || (packKey === 'devis' && hoodPrice === 0)) {
       summaryText = 'Sur devis';
     } else {
-      let total = lengthVal * rate * multiplier;
+      const basePackTotal = packKey === 'devis' ? 0 : lengthVal * packRate * multiplier;
+      const protTotal = lengthVal * protRate;
+      let total = basePackTotal + protTotal + hoodPrice;
       if (hasPromo) {
         total = total * 0.8;
       }
       const rounded = Math.round(total);
-      summaryText = `${rounded.toLocaleString('fr-FR')} €`;
+      summaryText = checkedOptions.length > 0
+        ? `${rounded.toLocaleString('fr-FR')} € + options`
+        : `${rounded.toLocaleString('fr-FR')} €`;
     }
 
     estimateOutput.textContent = summaryText;
     estimateDetail.textContent = detailText;
     if (hiddenEstimation) {
-      hiddenEstimation.value = `${summaryText} (${detailText})`;
+      hiddenEstimation.value = `${summaryText} — ${detailText}`;
     }
   }
 
@@ -407,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  [packSelect, boatLength, conditionSelect, offSeasonPromo].forEach((el) => {
+  [packSelect, boatLength, conditionSelect, protectionSelect, engineHoodSelect, offSeasonPromo, ...optionCheckboxes].forEach((el) => {
     if (el) {
       el.addEventListener('input', updateEstimate);
       el.addEventListener('change', updateEstimate);
