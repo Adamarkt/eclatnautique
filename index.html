@@ -257,7 +257,7 @@
 
             <hr class="divider" />
 
-            <h3 class="form-subtitle">Recevoir cette estimation &amp; être recontacté</h3>
+            <h3 class="form-subtitle">Recevoir mon estimation &amp; être recontacté</h3>
 
             <div class="form-row">
               <div class="form-group">
@@ -276,8 +276,8 @@
                 <input type="email" id="clientEmail" name="email" required placeholder="marc@exemple.fr" />
               </div>
               <div class="form-group">
-                <label for="boatPort">Port / Ville d'intervention</label>
-                <input type="text" id="boatPort" name="port_ville" placeholder="Ex. Marseille, Cassis, Toulon..." />
+                <label for="boatPort">Emplacement du bateau (Port / Ville) *</label>
+                <input type="text" id="boatPort" name="port_ville" required placeholder="Ex. Port de la Pointe Rouge, Marseille..." />
               </div>
             </div>
 
@@ -290,20 +290,20 @@
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
 
-          <aside class="calc-summary" aria-label="Résumé de l'estimation">
+          <aside class="calc-summary" aria-label="Résumé de la demande d'estimation">
             <div class="calc-summary__card">
-              <span class="calc-summary__label">Estimation indicative</span>
-              <div class="calc-summary__amount" id="estimateOutput">320 €</div>
+              <span class="calc-summary__label">Estimation personnalisée</span>
+              <div class="calc-summary__amount" id="estimateOutput" style="font-size:1.35rem;line-height:1.3;">Sur demande</div>
               <p class="calc-summary__detail" id="estimateDetail">
-                Pack brillance • 8 m • État standard
+                Renseignez vos coordonnées et l'emplacement du bateau pour recevoir votre estimation détaillée.
               </p>
               <ul class="calc-summary__list">
+                <li>Calcul interne transmis à l'équipe (non affiché en direct)</li>
                 <li>Déplacement à Marseille &amp; région PACA</li>
                 <li>Devis définitif confirmé après inspection</li>
-                <li>Réponse rapide en direct</li>
               </ul>
               <p class="calc-summary__note">
-                * Tarif indicatif hors options spécifiques et hors éventuel forfait déplacement éloigné.
+                * Les tarifs affichés sur les packs restent des repères ; l'estimation finale tient compte de l'état réel et des options.
               </p>
             </div>
           </aside>
@@ -522,10 +522,10 @@ document.addEventListener('DOMContentLoaded', () => {
         : `${rounded.toLocaleString('fr-FR')} €`;
     }
 
-    estimateOutput.textContent = summaryText;
-    estimateDetail.textContent = detailText;
+    estimateOutput.textContent = 'Sur demande';
+    estimateDetail.textContent = 'Configuré : ' + detailParts.slice(0, 3).join(' • ') + (hasPromo ? ' • Remise -20 %' : '');
     if (hiddenEstimation) {
-      hiddenEstimation.value = `${summaryText} — ${detailText}`;
+      hiddenEstimation.value = `[Estimation interne: ${summaryText}] — ${detailText}`;
     }
   }
 
@@ -552,7 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', () => {
       updateEstimate();
       if (formStatus) {
-        formStatus.textContent = 'Envoi de votre demande en cours...';
+        formStatus.textContent = 'Envoi de votre demande et calcul de votre estimation en cours...';
       }
     });
   }
